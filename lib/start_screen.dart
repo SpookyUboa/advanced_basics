@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 class StartScreen extends StatelessWidget {
-  const new({
+  const new(this.startQuiz, {
     super.key,
   });
+
+  final void Function() startQuiz;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +38,7 @@ class StartScreen extends StatelessWidget {
               foregroundColor: Colors.white,
               side: BorderSide(color: Colors.white),
             ),
-            onPressed: () {},
+            onPressed: startQuiz,
           ),
         ],
       ),
