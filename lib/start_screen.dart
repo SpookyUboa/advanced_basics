@@ -11,26 +11,32 @@ class StartScreen extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(
-            'assets/images/quiz-logo.png',
-            width: 400,
+          Opacity(
+            opacity: 0.4,
+            child: Image.asset(
+              'assets/images/quiz-logo.png',
+              width: 400,
+            ),
           ),
           SizedBox(
             height: 40,
           ),
-          OutlinedButton(
-            style: OutlinedButton.styleFrom(
-              foregroundColor: Colors.white,
-              side: BorderSide(color: Colors.white),
+          OutlinedButton.icon(
+            icon: const Icon(
+               Icons.abc_outlined
             ),
-            onPressed: () {},
-            child: Text(
+            label: Text(
               'Start quiz',
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
               ),
             ),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: Colors.white,
+              side: BorderSide(color: Colors.white),
+            ),
+            onPressed: () {},
           ),
         ],
       ),
