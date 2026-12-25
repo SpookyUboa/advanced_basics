@@ -4,7 +4,9 @@ import 'package:advanced_basics/answer_button.dart';
 import 'package:advanced_basics/models/questions.dart';
 
 class QuestionsScreen extends StatefulWidget {
-  const QuestionsScreen({super.key});
+  const QuestionsScreen({super.key, required this.onSelectAnswer});
+
+  final void Function(String answer) onSelectAnswer;
 
   @override
   State createState() => _QuestionsScreenState();
@@ -13,7 +15,8 @@ class QuestionsScreen extends StatefulWidget {
 class _QuestionsScreenState extends State<QuestionsScreen> {
   var currentQuestionIndex = 0;
 
-  void answerQuestion() {
+  void answerQuestion(String selectedAnswer) {
+    widget.onSelectAnswer(selectedAnswer);
     setState(() {
       currentQuestionIndex++;
     });
@@ -46,7 +49,7 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
               ...question.getShuffledAnswers().map((answer) {
                 return AnswerButton(
                   answerText: answer,
-                  onClick: answerQuestion,
+                  onClick: () => answerQuestion(answer),
                 );
               }),
             ],
